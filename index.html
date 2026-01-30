@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGAL Academy: Lipids Lecture</title>
+    <!-- Google Fonts: Merriweather for the main text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASIC SETUP --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(180deg, #121212 0%, #1e1e24 100%);
+            color: #e0e0e0;
+            font-family: 'Merriweather', serif;
+            line-height: 1.8; /* Generous line spacing for readability */
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #4ade80; /* Bright green, highly visible */
+            width: 0%;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px #4ade80;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 650px; /* Limits width to feel like a chat interface */
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+            position: relative;
+        }
+
+        /* --- LOGO STYLING --- */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .logo {
+            width: 100%; /* Responsive */
+            max-width: 350px; /* Cap size at 350px for visual balance */
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
+        }
+
+        /* --- TYPOGRAPHY & ANIMATION --- */
+        p {
+            font-size: 26px; /* Requested size */
+            margin-bottom: 35px; /* Spacing between paragraphs */
+            opacity: 0; /* Hidden initially for animation */
+            transform: translateY(30px); /* Pushed down initially */
+            transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* The "Pop" effect */
+            color: #d1d5db;
+        }
+
+        /* The class added by JS when element enters viewport */
+        p.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Styling for emphasis within text */
+        .highlight {
+            color: #fbbf24; /* Warm amber for key terms */
+            font-weight: 700;
+        }
+
+        .accent {
+            color: #60a5fa; /* Soft blue for concepts */
+            font-weight: 700;
+        }
+
+        .emoji-large {
+            font-style: normal;
+        }
+
+        /* --- VIP SECTION & BUTTON --- */
+        .vip-container {
+            margin-top: 60px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .vip-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .vip-text {
+            color: #f472b6; /* Pinkish text for VIP */
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .vip-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #ec4899, #8b5cf6);
+            color: white;
+            padding: 20px 40px;
+            font-family: 'Merriweather', serif;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+            transition: transform 0.2s;
+            animation: pulse 2s infinite;
+        }
+
+        .vip-button:active {
+            transform: scale(0.95);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); transform: scale(1); }
+            70% { box-shadow: 0 0 0 20px rgba(236, 72, 153, 0); transform: scale(1.05); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); transform: scale(1); }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            p {
+                font-size: 22px; /* Slightly smaller on very small screens to prevent word breaks */
+            }
+            .logo {
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="container">
+        
+        <!-- Logo Header -->
+        <div class="logo-container">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="logo">
+        </div>
+
+        <!-- Start of Lecture Content -->
+        <p>👋 Hello there! Welcome to class. I’m so happy you’re here today.</p>
+
+        <p>Today, we are going to explore something that makes your food tasty and gives you tons of energy. We are going to talk about <span class="highlight">Lipids</span>.</p>
+
+        <p>Now, "Lipid" might sound like a big, fancy science word, but don't let it scare you. 🙅‍♂️ It’s actually just a descriptive word—kind of like a nickname—for things we see every day: <span class="highlight">Fats and Oils</span>.</p>
+
+        <p>Unlike names like "Carbohydrate" or "Protein," which tell us exactly what chemicals are inside, "Lipid" just refers to greasy, fatty substances.</p>
+
+        <p>Okay, let's start by looking at the family tree of lipids. 🌳</p>
+
+        <p>Lipids are actually divided into two main groups. Imagine them as two different teams:</p>
+
+        <p>1️⃣ <span class="accent">Simple Lipids</span>: These are the basic ones. They are made of fatty acids mixed with alcohol. When we talk about the fat on a piece of meat 🥩 or the oil in vegetables 🌽, we are usually talking about Simple Lipids.</p>
+
+        <p>2️⃣ <span class="accent">Compound Lipids</span>: These are a bit more complex. They are fats that have "extra toppings" on them. They contain fatty acids and alcohol, but they <i>also</i> have other groups attached.</p>
+
+        <p>A great example of a compound lipid is something called <span class="highlight">Phospholipids</span> (like Lecithin found in egg yolks 🥚) or milk sterols (like cholesterol). They aren't just plain fat; they have extra chemical parts.</p>
+
+        <p>Generally speaking, when we say "Lipids," we usually mean fats and oils. But wait... is there a difference between a fat and an oil? 🤔</p>
+
+        <p>Yes, there is! And it’s actually very simple to spot.</p>
+
+        <p>🧊 <span class="highlight">Fats</span> are <strong>solid</strong> at room temperature. Think of butter or the white fat on a steak. They sit still and don't flow.</p>
+
+        <p>💧 <span class="highlight">Oils</span> are <strong>liquid</strong> at room temperature. Think of the vegetable oil you pour into a frying pan.</p>
+
+        <p>However, both of them feel greasy or oily when you touch them, and we find them in both plants 🌱 and animals 🐄.</p>
+
+        <p>Now, here is a super cool fact about energy. ⚡️</p>
+
+        <p>You know how batteries give power to toys? Well, food gives power to us. We measure that power in "calories" or "kcal."</p>
+
+        <p>If you eat 1 gram of protein or carbohydrate, your body gets <strong>4 kcal</strong> of energy. But... if you eat 1 gram of fat? You get a whopping <strong>9 kcal</strong> of energy! 🚀</p>
+
+        <p>That means the energy in fats and oils is <span class="highlight">double</span> the amount found in proteins and carbs. It’s like high-octane fuel for your body!</p>
+
+        <p>Okay, let’s now move on to what these fats are actually made of. 🧱</p>
+
+        <p>Just like a Lego castle is made of individual bricks, lipids are made of building blocks called <span class="highlight">Fatty Acids</span>.</p>
+
+        <p>These fatty acids are quite similar to proteins and carbs because they are built using Carbon (C) and Hydrogen (H). But, they are special because they have a "tail" at the end called a <span class="accent">Carboxyl Group (COOH)</span>.</p>
+
+        <p>Now, this next part explains why animal fat is hard and plant oil is runny. Listen closely! 👂</p>
+
+        <p>Animal fats contain more <span class="highlight">Saturated Fatty Acids</span>. Picture a long chain where every single spot is full of Hydrogen. It’s packed tight! 📦 Because they are so packed and stiff, they stay solid at room temperature (like butter).</p>
+
+        <p>On the other hand, oils are liquid because they contain <span class="highlight">Unsaturated Fatty Acids</span>. Their chains aren't fully filled with hydrogen, so they are a bit "bendy" and loose. That’s why they flow as liquids!</p>
+
+        <p>Let’s now dive into something called <span class="highlight">Essential Fatty Acids</span>. 🛡️</p>
+
+        <p>The word "Essential" here is very important. It means your body <i>needs</i> them, but your body cannot make enough of them by itself.</p>
+
+        <p>Since your body system can't provide them to meet its requirements, you <span class="accent">must</span> get them from the food you eat. Two famous examples of these essential fatty acids are <strong>linolenic</strong> and <strong>linoleic</strong> acids.</p>
+
+        <p>At this point, it’s important to consider... why do we even eat fats? What do they do for us? 🤷‍♂️</p>
+
+        <p>Here are the amazing <strong>Functions of Fats</strong> in your body:</p>
+
+        <p>1️⃣ <span class="highlight">Energy Supply</span>: As we said, it gives you major energy!</p>
+
+        <p>2️⃣ <span class="highlight">Vitamin Taxi</span>: Fat helps transport "Fat Soluble Vitamins" around your body. These are Vitamins <strong>A, D, E, and K</strong>. Without fat, these vitamins can't get where they need to go! 🚕</p>
+
+        <p>3️⃣ <span class="highlight">Protection</span>: Fat acts like a soft cushion or airbag for your internal organs. For example, your kidneys have a layer of fat to protect them from bumps and shakes.</p>
+
+        <p>4️⃣ <span class="highlight">Water Saver</span>: Oils provide those essential fatty acids we talked about, which help your skin stay healthy and prevent you from losing too much water. 💧</p>
+
+        <p>5️⃣ <span class="highlight">Taste & Satisfaction</span>: Let's be honest—fat makes food taste good! 😋 It gives food that satisfied feeling. Without fats, food would be dry and difficult to swallow.</p>
+
+        <p>6️⃣ <span class="highlight">Survival Mode</span>: When you eat dietary fat, your body stores some of it as "adipose tissue" (body fat). If you were stranded on an island without food, this stored fat would help you survive for weeks!</p>
+
+        <p>7️⃣ <span class="highlight">Cooking</span>: Food manufacturers use fat to make food smooth and tender. That’s why cake is soft!</p>
+
+        <p>Next, we’ll look at what happens when you eat fat. This is the <strong>Digestion of Fats</strong>. 🍽️</p>
+
+        <p>Digestion of fats doesn't really start until it hits the <span class="highlight">Small Intestine</span>.</p>
+
+        <p>Imagine your intestine is a laundry machine. To clean grease, you need soap, right? Well, your liver makes a juice called <span class="accent">Bile</span>.</p>
+
+        <p>Bile acts just like soap (an emulsifying agent). It breaks big blobs of fat into tiny droplets. 🫧</p>
+
+        <p>Once the Bile prepares the fat, an enzyme from the pancreas called <span class="highlight">Pancreatic Lipase</span> comes in. Think of Lipase as a pair of scissors ✂️.</p>
+
+        <p>The Bile helps the Lipase work faster. It also neutralizes the acid from your stomach (chyme) so the intestine doesn't get hurt.</p>
+
+        <p>The Lipase cuts the fats up into their final tiny pieces: <span class="accent">Fatty acids, Glycerol, and Glycerides</span>. These are small enough for your body to absorb!</p>
+
+        <p>Finally, let's talk about where to find these fats. 🛒</p>
+
+        <p><span class="highlight">Plant Sources</span> (Oils): You can get rich oils from corn, groundnuts (peanuts) 🥜, melons, soybeans, and palm trees.</p>
+
+        <p><i>Note: Palm oil is interesting because it contains a lot of palmitic acid, which is actually a saturated fatty acid, even though it comes from a plant!</i></p>
+
+        <p><span class="highlight">Animal Sources</span> (Fats): You get these rich fats mainly from pork 🥓, meat, whole milk 🥛, and cheese 🧀.</p>
+
+        <p>And that covers the basics of Lipids! Simple, right?</p>
+
+        <!-- VIP Section (Continuous Flow) -->
+        <div class="vip-container" id="vipSection">
+            <p class="vip-text">Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000).</p>
+            
+            <p>For more details click below</p>
+            
+            <p>👇</p>
+            
+            <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-button">Click Here</a>
+        </div>
+
+    </div>
+
+    <script>
+        // --- SCROLL PROGRESS BAR LOGIC ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        };
+
+        // --- INTERSECTION OBSERVER FOR "POP" ANIMATION ---
+        // This makes text appear/pop up as the user scrolls down
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1 // Trigger when 10% of the element is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Stop observing once visible so it doesn't animate again when scrolling up
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        // Select all paragraphs and the VIP section
+        const paragraphs = document.querySelectorAll('p');
+        const vipSection = document.getElementById('vipSection');
+
+        paragraphs.forEach(p => {
+            observer.observe(p);
+        });
+        
+        if(vipSection) {
+            observer.observe(vipSection);
+        }
+    </script>
+</body>
+                                                  </html>
